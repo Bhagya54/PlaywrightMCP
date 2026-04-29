@@ -1,0 +1,16 @@
+{
+	"servers": {
+		"playwright": {
+			"command": "npx",
+			"args": [
+				"@playwright/mcp@latest"
+			],
+			"type": "stdio"
+		},
+		"selenium": {
+			"command": "npx",
+			"args": ["-y", "@angiejones/mcp-selenium@latest"]
+		  }		  
+	}
+	
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VWO Negative Test Execution Report</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --accent-blue: #4a90e2;
+            --pass-color: #2ecc71;
+            --fail-color: #e74c3c;
+            --border-radius: 8px;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            color: var(--accent-blue);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .summary-cards {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            min-width: 150px;
+        }
+        .card h2 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        .card p {
+            margin: 0.5rem 0 0;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .pass-text { color: var(--pass-color); }
+        .fail-text { color: var(--fail-color); }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eeeeee;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .status-pass {
+            background-color: #e8f8f5;
+            color: var(--pass-color);
+        }
+        .status-fail {
+            background-color: #fdedec;
+            color: var(--fail-color);
+        }
+        .screenshot {
+            max-width: 150px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .screenshot:hover {
+            transform: scale(1.5);
+            z-index: 10;
+            position: relative;
+        }
+        .code-snippet {
+            background: #f8f9fa;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>VWO Test Execution Report</h1>
+        <p>Automated Negative Login Scenarios</p>
+    </div>
+
+    <div class="summary-cards">
+        <div class="card">
+            <h2>10</h2>
+            <p>Total Tests</p>
+        </div>
+        <div class="card">
+            <h2 class="pass-text">8</h2>
+            <p>Passed</p>
+        </div>
+        <div class="card">
+            <h2 class="fail-text">2</h2>
+            <p>Failed</p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Test ID</th>
+                <th>Email Input</th>
+                <th>Password Input</th>
+                <th>Extracted Error Message</th>
+                <th>Screenshot</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>TC-001</strong></td>
+                <td><span class="code-snippet">(empty)</span></td>
+                <td><span class="code-snippet">(empty)</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-001.png" target="_blank"><img src="TC-001.png" alt="TC-001" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-002</strong></td>
+                <td><span class="code-snippet">invalid-email</span></td>
+                <td><span class="code-snippet">password123</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-002.png" target="_blank"><img src="TC-002.png" alt="TC-002" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-003</strong></td>
+                <td><span class="code-snippet">test@vwo.com</span></td>
+                <td><span class="code-snippet">(empty)</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-003.png" target="_blank"><img src="TC-003.png" alt="TC-003" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-004</strong></td>
+                <td><span class="code-snippet">(empty)</span></td>
+                <td><span class="code-snippet">Password123!</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-004.png" target="_blank"><img src="TC-004.png" alt="TC-004" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-005</strong></td>
+                <td><span class="code-snippet">测试@example.com</span></td>
+                <td><span class="code-snippet">password123</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-005.png" target="_blank"><img src="TC-005.png" alt="TC-005" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-006</strong></td>
+                <td><span class="code-snippet">テスト@example.com</span></td>
+                <td><span class="code-snippet">password123</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-006.png" target="_blank"><img src="TC-006.png" alt="TC-006" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-007</strong></td>
+                <td><span class="code-snippet">a(x255)@example.com</span></td>
+                <td><span class="code-snippet">password123</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-007.png" target="_blank"><img src="TC-007.png" alt="TC-007" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-008</strong></td>
+                <td><span class="code-snippet">' OR 1=1 --</span></td>
+                <td><span class="code-snippet">password123</span></td>
+                <td><em>No error message found</em></td>
+                <td><a href="TC-008.png" target="_blank"><img src="TC-008.png" alt="TC-008" class="screenshot"></a></td>
+                <td><span class="status-badge status-fail">FAIL</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-009</strong></td>
+                <td><span class="code-snippet">test@vwo.com</span></td>
+                <td><span class="code-snippet">    </span></td>
+                <td><em>No error message found</em></td>
+                <td><a href="TC-009.png" target="_blank"><img src="TC-009.png" alt="TC-009" class="screenshot"></a></td>
+                <td><span class="status-badge status-fail">FAIL</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC-010</strong></td>
+                <td><span class="code-snippet">valid.email@example.com</span></td>
+                <td><span class="code-snippet">WrongPassword123!</span></td>
+                <td>Your email, password, IP address or location did not match</td>
+                <td><a href="TC-010.png" target="_blank"><img src="TC-010.png" alt="TC-010" class="screenshot"></a></td>
+                <td><span class="status-badge status-pass">PASS</span></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
